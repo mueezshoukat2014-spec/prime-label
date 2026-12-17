@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { INV_CURRENCIES, PAYMENT_STATUSES, PAYMENT_METHODS, DELIVERY_STATUSES, COURIERS, PAYMENT_TERMS_TYPES, paymentTermsText } from "@/lib/biz/invoice-types";
+import { INV_CURRENCIES, PAYMENT_STATUSES, PAYMENT_METHODS, DELIVERY_STATUSES, COURIERS, PAYMENT_TERMS_TYPES, currencyForCountry, paymentTermsText } from "@/lib/biz/invoice-types";
 
 const input =
   "w-full rounded-lg border border-line bg-surface/40 px-3 py-2 text-[13px] text-cream outline-none focus:border-champagne/50";
@@ -23,7 +23,11 @@ export default function InvoiceEditor({ id, orderId, dup, onDone, onBack }: {
   const [saving, setSaving] = useState(false);
 
   const set = (k: string, v: any) => setF((s: any) => ({ ...s, [k]: v }));
-  const setCust = (k: string, v: any) => setF((s: any) => ({ ...s, customer: { ...s.customer, [k]: v } }));
+  const setCust = (k: string, v: any) => setF((s: any) => ({
+    ...s,
+    customer: { ...s.customer, [k]: v },
+    ...(k === "country" && currencyForCountry(String(v)) ? { currency: currencyForCountry(String(v)) } : {}),
+  }));
   const setItem = (i: number, k: string, v: any) => set("items", f.items.map((it: any, j: number) => (j === i ? { ...it, [k]: v } : it)));
 
   useEffect(() => {
@@ -114,6 +118,7 @@ export default function InvoiceEditor({ id, orderId, dup, onDone, onBack }: {
           email: c.email || s.customer.email, address: c.address || s.customer.address,
           city: c.city || s.customer.city, country: c.country || s.customer.country,
         },
+        ...(currencyForCountry(c.country || "") ? { currency: currencyForCountry(c.country || "") } : {}),
       }));
     }
   };

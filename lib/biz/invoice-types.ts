@@ -1,5 +1,24 @@
 /* Client-safe invoice constants & helpers (no server-only imports). */
-export const INV_CURRENCIES = ["PKR", "SAR", "AED", "KWD", "QAR", "USD"] as const;
+export const INV_CURRENCIES = ["PKR", "USD", "GBP", "CAD", "SAR", "AED", "SGD", "OMR", "KWD", "QAR"] as const;
+export type InvoiceCurrency = (typeof INV_CURRENCIES)[number];
+
+/** Suggest a billing currency from a client's country. Admins can always override it. */
+export function currencyForCountry(country: string): InvoiceCurrency | undefined {
+  const key = country.trim().toLowerCase().replace(/[.]/g, "");
+  const countryCurrencies: Record<string, InvoiceCurrency> = {
+    pk: "PKR", pakistan: "PKR",
+    us: "USD", usa: "USD", "united states": "USD", "united states of america": "USD",
+    gb: "GBP", uk: "GBP", "united kingdom": "GBP", britain: "GBP",
+    ca: "CAD", canada: "CAD",
+    sa: "SAR", ksa: "SAR", "saudi arabia": "SAR",
+    ae: "AED", uae: "AED", "united arab emirates": "AED", dubai: "AED",
+    sg: "SGD", singapore: "SGD",
+    om: "OMR", oman: "OMR",
+    kw: "KWD", kuwait: "KWD",
+    qa: "QAR", qatar: "QAR",
+  };
+  return countryCurrencies[key];
+}
 export const PAYMENT_STATUSES = ["UNPAID", "PARTIALLY_PAID", "PAID", "REFUNDED", "CANCELLED"] as const;
 export const PAYMENT_METHODS = ["Bank Transfer", "Cash", "Online Payment", "Yet to decide", "Other"] as const;
 export const DELIVERY_STATUSES = ["PENDING", "PROCESSING", "SHIPPED", "OUT_FOR_DELIVERY", "DELIVERED", "CANCELLED"] as const;
