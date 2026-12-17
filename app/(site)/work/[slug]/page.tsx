@@ -14,7 +14,8 @@ export function generateStaticParams() {
   return CASE_STUDIES.map((c) => ({ slug: c.slug }));
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const cs = getCaseStudy(params.slug);
   if (!cs) return { title: "Case study not found" };
   const url = `${SITE_URL}/work/${cs.slug}`;
@@ -33,7 +34,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-export default async function CaseStudyPage({ params }: { params: { slug: string } }) {
+export default async function CaseStudyPage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const cs = getCaseStudy(params.slug);
   if (!cs) notFound();
   const site = await getSiteContent();

@@ -184,9 +184,12 @@ export function Counter({
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-20% 0px" });
-  const [val, setVal] = useState(from);
+  // Render the final value in server HTML so metrics remain meaningful when JS
+  // is delayed/disabled; animate from the baseline once the counter enters view.
+  const [val, setVal] = useState(to);
   useEffect(() => {
     if (!inView) return;
+    setVal(from);
     const controls = animate(from, to, {
       duration,
       ease: EASE,

@@ -70,7 +70,7 @@ function Field({
       </label>
       {children}
       {error ? (
-        <p role="alert" className="mt-1.5 text-[12px] leading-snug text-red-300">
+        <p id={htmlFor ? `${htmlFor}-error` : undefined} role="alert" className="mt-1.5 text-[12px] leading-snug text-red-300">
           {error}
         </p>
       ) : hint ? (
@@ -269,8 +269,10 @@ export default function QuoteForm({
   /** Admin-managed product list; falls back to the built-in categories. */
   productChoices?: string[];
 }) {
-  const productList: string[] =
-    productChoices && productChoices.length > 0 ? productChoices : [...PRODUCT_CATEGORIES];
+  const productList: string[] = useMemo(
+    () => (productChoices && productChoices.length > 0 ? productChoices : [...PRODUCT_CATEGORIES]),
+    [productChoices]
+  );
   const [urlProduct, setUrlProduct] = useState("");
   const fallbackProduct = defaultProduct || urlProduct;
   const fallbackWa = fallbackProduct
@@ -408,7 +410,7 @@ export default function QuoteForm({
       product: touched.product ? validateCategory(productForSubmission, productList) : "",
       email: touched.email ? validateEmail(form.email) : "",
     }),
-    [form.name, form.phone, productForSubmission, form.email, touched]
+    [form.name, form.phone, productForSubmission, form.email, touched, productList]
   );
 
   // Button enables as soon as name + phone + at least one product are valid.
@@ -856,7 +858,7 @@ export default function QuoteForm({
                   type="button"
                   onClick={() => setProductOpen((v) => !v)}
                   onBlur={() => markTouched("product")}
-                  aria-invalid={!!liveErrors.product}
+                  aria-describedby={liveErrors.product ? "q-product-error" : undefined}
                   aria-haspopup="listbox"
                   aria-expanded={productOpen}
                   className={`${inputCls} ${liveErrors.product ? errBorder : okBorder} flex items-center justify-between gap-3 text-left backdrop-blur-xl`}

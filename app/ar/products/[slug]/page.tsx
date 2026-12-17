@@ -28,11 +28,12 @@ async function findProduct(slug: string) {
   return (products as any[]).find((p) => p.slug === slug) || null;
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { slug: string };
-}): Promise<Metadata> {
+export async function generateMetadata(
+  props: {
+    params: Promise<{ slug: string }>;
+  }
+): Promise<Metadata> {
+  const params = await props.params;
   const product = await findProduct(params.slug);
   const ar = getArPdpContent(params.slug);
   if (!product || !ar) return { title: "الصفحة غير موجودة" };
@@ -67,7 +68,8 @@ export async function generateMetadata({
   };
 }
 
-export default async function ArProductPage({ params }: { params: { slug: string } }) {
+export default async function ArProductPage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const [product, site, allProducts] = await Promise.all([
     findProduct(params.slug),
     getSiteContent(),

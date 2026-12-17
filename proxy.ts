@@ -14,7 +14,7 @@ const ARABIC_COUNTRIES = new Set([
  * from an Arabic-speaking country and has not manually chosen English/Arabic,
  * we prime Google Translate cookies so the site opens in Arabic by default.
  */
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const headers = new Headers(request.headers);
   const pathname = request.nextUrl.pathname;
   const country =

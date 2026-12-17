@@ -53,7 +53,7 @@ export function clearSessionCookie(res: Response) {
 }
 
 export async function isAuthed(): Promise<boolean> {
-  const store = cookies();
+  const store = await cookies();
   return verifyToken(store.get(COOKIE)?.value);
 }
 

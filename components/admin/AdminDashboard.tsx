@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useState, useCallback, useMemo } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import Logo from "@/components/Logo";
 import ProductManager from "@/components/admin/ProductManager";
 import InvoicesManager from "@/components/admin/invoices/InvoicesManager";
@@ -69,6 +71,7 @@ const TABS: { id: Tab; label: string }[] = [
 ];
 
 export default function AdminDashboard() {
+  const router = useRouter();
   const [tab, setTab] = useState<Tab>("overview");
   const [pendingInvoiceOrder, setPendingInvoiceOrder] = useState<number | null>(null);
 
@@ -90,7 +93,7 @@ export default function AdminDashboard() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ logout: true }),
     });
-    window.location.href = "/";
+    router.replace("/");
   }
 
   return (
@@ -105,9 +108,9 @@ export default function AdminDashboard() {
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <a href="/" className="text-[12px] text-cream-muted hover:text-champagne">
+            <Link href="/" className="text-[12px] text-cream-muted hover:text-champagne">
               View site →
-            </a>
+            </Link>
             <button onClick={logout} className="rounded-full border border-line px-4 py-2 text-[12px] text-cream-muted hover:border-red-500/40 hover:text-red-300">
               Sign out
             </button>

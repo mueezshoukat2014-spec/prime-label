@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import Logo from "@/components/Logo";
 
 export default function AdminLogin() {
@@ -66,9 +67,9 @@ export default function AdminLogin() {
         >
           {loading ? "Signing in..." : "Sign in"}
         </button>
-        <a href="/" className="mt-5 block text-center text-[12px] text-cream-dim hover:text-champagne">
+        <Link href="/" className="mt-5 block text-center text-[12px] text-cream-dim hover:text-champagne">
           ← Back to website
-        </a>
+        </Link>
       </form>
     </div>
   );

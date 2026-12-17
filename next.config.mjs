@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Keep standalone output tracing anchored to this repository in monorepo-like
+  // workspaces where a parent folder may contain an unrelated lockfile.
+  outputFileTracingRoot: process.cwd(),
   reactStrictMode: true,
   poweredByHeader: false,
   images: {
